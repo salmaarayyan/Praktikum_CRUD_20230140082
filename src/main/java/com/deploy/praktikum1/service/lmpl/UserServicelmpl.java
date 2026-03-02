@@ -9,6 +9,7 @@ import com.deploy.praktikum1.service.UserService;
 import com.deploy.praktikum1.util.ValidationUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -40,7 +41,12 @@ public class UserServicelmpl implements UserService {
 
     @Override
     public List<UserDto> GetAllUser() {
-        return List.of();
+        List<User> users = userRepository.findAll();
+        List<UserDto> userDto = new ArrayList<>();
+        for (User user : users) {
+            userDto.add(UserMapper.MAPPER.toUserDtoData(user));
+        }
+        return userDto;
     }
 
     @Override
