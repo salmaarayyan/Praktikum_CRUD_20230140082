@@ -74,6 +74,8 @@ public class UserServicelmpl implements UserService {
 
     @Override
     public void DeleteUser(String id) {
+        User user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("user not found"));
+        userRepository.delete(user);
 
     }
 }
